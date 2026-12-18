@@ -13257,7 +13257,7 @@
         // =============================================
         // CARD ELEMENT CREATION
         // =============================================
-        function createCardElement(card) {
+        function createCardElement(card, lazyImg = false) {
             const div = document.createElement('div');
             div.className = `card ${card.rarity}`;
             div.dataset.cardId = card.id;
@@ -13269,7 +13269,7 @@
             let imageContent = '';
             if (card.province) {
                 const imgSrc = av(`gambar/provinsi/${card.province}/${card.name}.png`);
-                imageContent = `<img src="${imgSrc}" alt="${card.name}" onerror="this.parentElement.innerHTML='${fallbackEmoji}';">`;
+                imageContent = `<img src="${imgSrc}" alt="${card.name}"${lazyImg ? ' loading="lazy" decoding="async"' : ''} onerror="this.parentElement.innerHTML='${fallbackEmoji}';">`;
             } else {
                 imageContent = fallbackEmoji;
             }
@@ -20761,9 +20761,7 @@
                     }
 
                     const fullCard = { ...cardData, id: 'enc_' + cardData.name, province: prov.name };
-                    const cardEl = createCardElement(fullCard);
-                    const _encImg = cardEl.querySelector('.card-image img');
-                    if (_encImg) { _encImg.loading = 'lazy'; _encImg.decoding = 'async'; }
+                    const cardEl = createCardElement(fullCard, true); // true = lazy-load gambar (hanya di Ensiklopedia)
                     cardEl.style.cursor = 'pointer';
                     cardEl.title = 'Klik untuk melihat penjelasan';
                     cardEl.addEventListener('click', () => {
