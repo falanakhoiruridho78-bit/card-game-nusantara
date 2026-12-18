@@ -2101,7 +2101,7 @@
         .enc-prov-search-input:focus { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.15); }
         .enc-prov-empty-msg { padding: 10px 14px; font-size: 0.82em; color: rgba(255,255,255,0.55); text-align: center; }
 
-        .enc-province-section { margin-bottom: 36px; }
+        .enc-province-section { margin-bottom: 36px; content-visibility: auto; contain-intrinsic-size: auto 360px; }
         .enc-province-name {
             font-size: 1.15em; font-weight: bold; color: #fff;
             margin-bottom: 14px; padding: 10px 16px;
@@ -10063,7 +10063,7 @@
                 { name: "Keraton Kutai Kartanegara",  type: "Bangunan Bersejarah", rarity: "legendary",   power: 9 },
                 { name: "Pertambangan Migas",         type: "Sektor Ekonomi",      rarity: "commonplus",    power: 2 },
                 { name: "Rumah Lamin",                type: "Rumah Adat",          rarity: "epic",        power: 8 },
-                { name: "Mandau Kaltim",              type: "Senjata Tradisional", rarity: "mythic",    power: 10 },
+                { name: "Lonjo",             type: "Senjata Tradisional", rarity: "mythic",    power: 10 },
                 { name: "Kustin",                     type: "Pakaian Adat",        rarity: "magis",        power: 12 },
                 { name: "Sape Kaltim",                type: "Alat Musik",          rarity: "sakral",    power: 11 },
                 { name: "Tari Gong",                  type: "Tarian",              rarity: "rarestar",power: 6 },
@@ -20243,7 +20243,7 @@
             "Keraton Kutai Kartanegara": "Ini adalah istana peninggalan Kerajaan Kutai, kerajaan tertua di seluruh Indonesia! Bangunannya megah dan sekarang menjadi museum tempat menyimpan singgasana emas raja yang berkilauan.",
             "Rumah Lamin": "Rumah kayu yang sangat besar dan panjang milik suku Dayak Kenyah. Ciri khasnya adalah dindingnya yang penuh dengan ukiran dan lukisan berwarna kontras yaitu hitam, kuning, dan putih yang sangat artistik.",
             "Pertambangan Migas": "Banyak kilang minyak besar berdiri di kota-kota seperti Balikpapan dan Bontang. Ribuan orang bekerja di sana untuk mengolah minyak mentah menjadi bensin yang kita gunakan sehari-hari.",
-            "Mandau Kaltim": "Senjata pedang yang sangat dihormati di Kalimantan Timur. Pada gagangnya biasanya terdapat hiasan rambut asli atau bulu binatang, dan bilahnya sangat tajam untuk perlindungan diri di hutan lebat.",
+            "Lonjo": "Lonjo adalah senjata tradisional berbentuk tombak panjang yang berasal dari Kalimantan Timur dan biasa digunakan oleh masyarakat suku Dayak. Gagang atau pegangan lonjo terbuat dari kayu keras atau bambu yang kuat, sedangkan bagian ujungnya dipasangi besi runcing yang sudah diasah sangat tajam. Untuk menyambungkan ujung besi dan gagangnya agar tidak mudah lepas, masyarakat menggunakan ikatan dari anyaman rotan yang sangat kuat. Pada zaman dahulu, senjata ini dipakai untuk berburu hewan di hutan dan menjaga diri saat berperang, dan kini lonjo tetap dijaga serta dihormati sebagai benda budaya yang melambangkan keberanian.",
             "Kustin": "Pakaian resmi dari Kesultanan Kutai Kartanegara yang sangat mewah. Terbuat dari beludru hitam dengan hiasan benang emas yang memukau, biasanya dipakai oleh raja dan permaisuri saat upacara besar.",
             "Sape Kaltim": "Alat musik petik yang dibuat dari kayu pilihan berkualitas tinggi. Suaranya yang tenang dan merdu sering digunakan untuk mengiringi tarian adat atau sekadar bersantai di teras rumah Lamin.",
             "Tari Gong": "Tarian yang sangat indah di mana seorang gadis menari dengan lembut di atas sebuah gong besar tanpa terjatuh. Gerakannya sangat anggun dan menawan, meniru gerakan burung Enggang yang gagah.",
@@ -20695,7 +20695,7 @@
                 const header = document.createElement('div');
                 header.className = 'enc-province-name';
                 const imgSrc = av(`gambar/provinsi/${prov.name}/peta (${prov.name}).png`);
-                header.innerHTML = `<img src="${imgSrc}" alt="Peta ${prov.name}" class="enc-province-img" onerror="this.style.display='none'">${prov.name}`;
+                header.innerHTML = `<img src="${imgSrc}" alt="Peta ${prov.name}" class="enc-province-img" loading="lazy" decoding="async" onerror="this.style.display='none'">${prov.name}`;
                 section.appendChild(header);
 
                 const cardsRow = document.createElement('div');
@@ -20762,6 +20762,8 @@
 
                     const fullCard = { ...cardData, id: 'enc_' + cardData.name, province: prov.name };
                     const cardEl = createCardElement(fullCard);
+                    const _encImg = cardEl.querySelector('.card-image img');
+                    if (_encImg) { _encImg.loading = 'lazy'; _encImg.decoding = 'async'; }
                     cardEl.style.cursor = 'pointer';
                     cardEl.title = 'Klik untuk melihat penjelasan';
                     cardEl.addEventListener('click', () => {
