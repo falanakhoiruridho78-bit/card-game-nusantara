@@ -7224,9 +7224,7 @@
         function updateSeasonLabels() {
             const si = getSeasonInfo(seasonNow());
             let lbTxt;
-            if (si.id === 0) {
-                lbTxt = 'Pra-Musim'; // tanpa tanggal
-            } else {
+            { // [SEASON] Pra-Musim (id 0) juga punya hitung mundur menuju awal Musim 1
                 const ms = si.endAt - seasonNow();
                 const days = Math.floor(ms / 86400000);
                 let left;
@@ -7237,7 +7235,7 @@
                 } else {
                     left = days >= 1 ? `${days} hari` : `${Math.max(1, Math.ceil(ms / 3600000))} jam`;
                 }
-                lbTxt = `Musim ${si.id} • Berakhir dalam ${left}`;
+                lbTxt = `${si.id === 0 ? 'Pra-Musim' : 'Musim ' + si.id} • Berakhir dalam ${left}`;
             }
             const lb = document.getElementById('lb-season-info'); if (lb) lb.textContent = lbTxt;
             const _seasonName = si.id >= 1 ? `Musim ${si.id}` : 'Pra-Musim';
@@ -7247,14 +7245,14 @@
             if (typeof _refreshStatsModeBtn === 'function') _refreshStatsModeBtn();
             const vsn = document.getElementById('vp-stats-season-note'); if (vsn) vsn.textContent = `Sekarang: ${_seasonName}`;
         }
-        // [SEASON] ticker 1 detik: hanya aktif memperbarui saat < 14 hari sebelum season berakhir, atau saat season berganti
+        // [SEASON] ticker 1 detik: hanya aktif memperbarui saat < 14 hari sebelum season (atau Pra-Musim) berakhir, atau saat season berganti
         let _lblSeasonId = null;
         setInterval(() => {
             try {
                 const si = getSeasonInfo(seasonNow());
                 const changed = _lblSeasonId !== null && si.id !== _lblSeasonId;
                 _lblSeasonId = si.id;
-                if (changed || (si.id >= 1 && si.endAt - seasonNow() < 14 * 86400000 + 1500)) updateSeasonLabels();
+                if (changed || (si.endAt - seasonNow() < 14 * 86400000 + 1500)) updateSeasonLabels();
             } catch (e) { }
         }, 1000);
         function _renderProfileStats() {
